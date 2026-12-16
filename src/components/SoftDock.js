@@ -130,10 +130,9 @@ export default function SoftDock({ active, onPress, onTouch, side, padGone }) {
             <span
               className={s.feltPad}
               style={{
-                background: b.bg,
-                borderColor: b.dot,
-                boxShadow:
-                  "0 3px 0 " + b.shadow + ", 0 6px 14px rgba(40,40,40,0.12)",
+                "--felt-bg": b.bg,
+                "--felt-dot": b.dot,
+                "--felt-shadow": b.shadow,
               }}
             />
             <span className={s.feltLabel}>{b.label}</span>

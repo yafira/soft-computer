@@ -303,20 +303,20 @@
 
 .padSvg {
   display: block;
-  width: 172px;
+  width: 200px;
   height: auto;
   overflow: visible;
 }
 
 .padCloth {
-  fill: #f4eddc;
-  stroke: #b5ad9c;
+  fill: #d4d2cb;
+  stroke: #8f8a7e;
   stroke-width: 1.5;
 }
 
 .padStitch {
   fill: none;
-  stroke: #b5ad9c;
+  stroke: #8f8a7e;
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
@@ -329,12 +329,21 @@
   opacity: 0.75;
 }
 
+/* grey at rest, the threads take their colour only while the pad is hovered */
 .rowThread {
-  stroke: #6fb7ad;
+  stroke: #9a9488;
 }
 
 .colThread {
-  stroke: #b39ddb;
+  stroke: #9a9488;
+}
+
+.pad:hover .rowThread {
+  stroke: #86c9b9;
+}
+
+.pad:hover .colThread {
+  stroke: #b8a6e0;
 }
 
 .threadOn {
@@ -437,9 +446,15 @@
   position: relative;
   width: 60px;
   height: 60px;
-  border: 0 solid;
+  border: 0 solid #8f8a7e;
   border-radius: 52% 48% 50% 50% / 49% 52% 48% 51%;
-  transition: transform 120ms ease;
+  background: #d4d2cb;
+  box-shadow: 0 3px 0 #c4c1b7, 0 6px 14px rgba(40, 40, 40, 0.08);
+  transition:
+    transform 120ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .feltPad::after {
@@ -449,18 +464,26 @@
   border: 2px dashed;
   border-color: inherit;
   border-radius: inherit;
-  opacity: 0.7;
+  opacity: 0.9;
 }
 
 .felt:hover .feltPad,
 .felt:focus-visible .feltPad {
   transform: translateY(-2px);
+  background: var(--felt-bg);
+  border-color: var(--felt-dot);
+  box-shadow: 0 3px 0 var(--felt-shadow), 0 6px 14px rgba(40, 40, 40, 0.12);
 }
 
 .felt:active .feltPad,
 .feltOn .feltPad {
   transform: translateY(3px);
   box-shadow: none !important;
+}
+
+.feltOn .feltPad {
+  background: var(--felt-bg);
+  border-color: var(--felt-dot);
 }
 
 .feltOn .feltLabel {
