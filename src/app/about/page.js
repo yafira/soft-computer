@@ -1270,6 +1270,10 @@ export default function AboutPage() {
                 <li>
                   irene posch — embroidered computers and craft as computation
                 </li>
+                <li>
+                  yuki igarashi — interactive card weaving, a computational
+                  tool for patterned woven bands, 2013
+                </li>
                 <li>XS labs — reactive garments and soft interaction design</li>
                 <li>calm technology — weiser and brown, 1996</li>
                 <li>
